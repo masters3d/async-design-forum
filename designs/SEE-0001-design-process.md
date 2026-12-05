@@ -4,7 +4,7 @@ title: "Design process: Search, Drive, Renew"
 status: proposed
 owners: ["@masters3d"]
 authors: ["@masters3d", "Copilot"]
-repos: ["masters3d/SoftwareEE", "masters3d/masters3d.github.io", "masters3d/ingenio", "masters3d/dactyl-cc"]
+repos: ["masters3d/async-design-forum", "masters3d/SoftwareEE", "masters3d/masters3d.github.io", "masters3d/ingenio", "masters3d/dactyl-cc"]
 created: 2026-12-05
 decided:
 supersedes:
@@ -13,7 +13,15 @@ superseded_by:
 
 # SEE-0001: Design process: Search, Drive, Renew
 
-Design issue: [#1](https://github.com/masters3d/SoftwareEE/issues/1)
+Design issue: [#7](https://github.com/masters3d/async-design-forum/issues/7), moved from [masters3d/SoftwareEE#1](https://github.com/masters3d/SoftwareEE/issues/1)
+
+> [!NOTE]
+> **Moved here from SoftwareEE on 2026-12-05, with its history.** This design was proposed in [SoftwareEE#2] and last checked in [SoftwareEE#4]. Read it as a snapshot of that proposal. Since then:
+>
+> - SoftwareEE became a gallery that reflects reality ([SoftwareEE#6]). Its library holds only what a crawler reads from GitHub: what is released, whether checks pass, what is unreleased or open, and the loop. It has no designs, hand-written cards, or crawlability levels.
+> - Designs live in the workshop: here for designs that span projects, or in a project's own repository.
+> - This design kept its ID when its hub moved. See [Open questions](#open-questions).
+> - The requirements behind this forum are in [What are the requirements for a design process?](https://github.com/masters3d/async-design-forum/discussions/4) (2022).
 
 ## Summary
 
@@ -159,7 +167,7 @@ flowchart LR
 
 Renew is a crawler plus a comparator. From Phase 2 it runs as a GitHub Actions workflow, on a schedule and on demand, and later on events in participating repositories. Until then, a person runs the same steps by hand. In Phase 1 that means running the crawler, `tools/crawl.py`, and reviewing its output in a PR.
 
-1. **Crawl.** For each repository in [`library/registry.yml`](../library/registry.yml), read facts deterministically from the default branch:
+1. **Crawl.** For each repository in [`library/registry.yml`](https://github.com/masters3d/SoftwareEE/blob/main/library/registry.yml), read facts deterministically from the default branch:
    - purpose, from the README
    - how to build and test, from AGENTS.md
    - languages, layout, workflows, and releases
@@ -219,7 +227,7 @@ The crawler strips HTML comments, then matches `^(Proposes|Implements|Renews): S
 
 The Library is a Library of Alexandria for participating repositories. It holds the current, crawled state of each one, readable without cloning anything.
 
-- [`library/registry.yml`](../library/registry.yml) lists the repositories that opted in.
+- [`library/registry.yml`](https://github.com/masters3d/SoftwareEE/blob/main/library/registry.yml) lists the repositories that opted in.
 - `library/repos/<owner>/<repo>.md` holds one card per repository.
   - The body covers purpose, how to build and test, layout, the designs it implements (with their PRs), open drift, and crawlability level.
   - The front matter records `repo`, `sha`, and `crawled`.
@@ -314,12 +322,14 @@ Each signal is written so a script can check it. The Phase 2 Renew design define
 4. **Cross-repository identity.** Reading public repositories needs only `GITHUB_TOKEN`. Creating sub-issues or dispatching workflows in other repositories needs a GitHub App or a fine-grained token. Which should it be?
 5. **Copilot Automations.** They aren't enabled on this repository today. Should they be enabled for in-repository steps?
 6. **Publishing.** Is `library/` enough, or should the Library also be published with GitHub Pages?
+7. **Design IDs here.** A design's ID is its issue's number, but this design kept SEE-0001 when its hub moved to [#7](https://github.com/masters3d/async-design-forum/issues/7). Keep it as the one exception, or renumber it SEE-0007?
+8. **This forum's site.** GitHub Pages publishes this forum from `async_v1`, a design dashboard that `main` doesn't have. SoftwareEE's state of the world reports it as a finding. Should the site show these designs, publish from `main`, or be retired?
 
 ## As-built
 
 *Maintained by Renew after acceptance.* Until Phase 2 automates Renew, a person updates this section in a `Renews:` PR: they run the crawler, check each Verification signal, and record the result.
 
-Last checked 2026-12-05, at the head of the stack that bootstraps this design ([#2], [#3], [#4]), before it merged.
+Last checked 2026-12-05, at the head of the stack that bootstraps this design ([SoftwareEE#2], [SoftwareEE#3], [SoftwareEE#4]), before it merged.
 
 **Result: drifted.** One signal fails: *Process is used*. The failure is in this design, not in what was built. See [Findings](#findings).
 
@@ -329,8 +339,8 @@ Last checked 2026-12-05, at the head of the stack that bootstraps this design ([
 | Template | Pass | `designs/TEMPLATE.md` has all four headings |
 | Decision authority | Pass | `.github/CODEOWNERS` assigns `*` to @masters3d |
 | Reference lines | Pass | `.github/pull_request_template.md` names all three lines |
-| Traceability in use | Not due until Phase 1 ends | No testbed repository has merged a PR with a reference line. SoftwareEE's first are [#2], [#3], and [#4]. |
-| Loop is visible | Pass, before it's due | [`library/loop.md`](../library/loop.md) has a section for each of the 4 registry entries, and every row shows its evidence |
+| Traceability in use | Not due until Phase 1 ends | No testbed repository has merged a PR with a reference line. SoftwareEE's first are [SoftwareEE#2], [SoftwareEE#3], and [SoftwareEE#4]. |
+| Loop is visible | Pass, before it's due | [`library/loop.md`](https://github.com/masters3d/SoftwareEE/blob/cde475f7cf3e16f6fd5ae4d0dbe6e1279a6a4458/library/loop.md) has a section for each of the 4 registry entries, and every row shows its evidence |
 | Library is current | Not due until Phase 2 ends | |
 | Signal over volume | Not due until Phase 2 ends | |
 | Process is used | Fail | SEE-0001 is the only design |
@@ -339,9 +349,9 @@ Last checked 2026-12-05, at the head of the stack that bootstraps this design ([
 
 | Phase | Deliverable | State |
 |---|---|---|
-| 0. Bootstrap | Everything listed in the Drive plan | Built in [#2] |
-| 1. Expose the loop | Testbed added to the registry | Built in [#3] |
-| 1. Expose the loop | The hand-run crawler, [`tools/crawl.py`](../tools/crawl.py), writes the loop view | Built in [#3] |
+| 0. Bootstrap | Everything listed in the Drive plan | Built in [SoftwareEE#2] |
+| 1. Expose the loop | Testbed added to the registry | Built in [SoftwareEE#3] |
+| 1. Expose the loop | The hand-run crawler, [`tools/crawl.py`](https://github.com/masters3d/SoftwareEE/blob/cde475f7cf3e16f6fd5ae4d0dbe6e1279a6a4458/tools/crawl.py), writes the loop view | Built in [SoftwareEE#3] |
 | 1. Expose the loop | First cards, written by hand | Not started |
 | 1. Expose the loop | PR reference lines adopted in the testbed | Not started |
 
@@ -359,11 +369,12 @@ For the owner to resolve, here or in the Phase 2 Renew design:
 2. `loop.md` changes on every run, because it states the run date and its 365-day window moves. To meet *Signal over volume*, the scheduled crawler must commit only when rows change.
 3. The blog keeps its agent instructions in `plans/agents.md`, not a root `AGENTS.md`, so it reads as L0. Decide whether L1 also accepts other instruction files, such as `.github/copilot-instructions.md`.
 
-[#2]: https://github.com/masters3d/SoftwareEE/pull/2
-[#3]: https://github.com/masters3d/SoftwareEE/pull/3
-[#4]: https://github.com/masters3d/SoftwareEE/pull/4
+[SoftwareEE#2]: https://github.com/masters3d/SoftwareEE/pull/2
+[SoftwareEE#3]: https://github.com/masters3d/SoftwareEE/pull/3
+[SoftwareEE#4]: https://github.com/masters3d/SoftwareEE/pull/4
+[SoftwareEE#6]: https://github.com/masters3d/SoftwareEE/pull/6
 
-[form]: https://github.com/masters3d/SoftwareEE/issues/new?template=design-request.yml
+[form]: https://github.com/masters3d/async-design-forum/issues/new?template=design-request.yml
 [swift]: https://github.com/apple/swift-evolution/blob/main/process.md
 [rust]: https://github.com/rust-lang/rfcs#readme
 [oxide]: https://oxide.computer/blog/rfd-1-requests-for-discussion

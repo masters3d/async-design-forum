@@ -13,7 +13,7 @@ superseded_by:
 
 # SEE-NNNN: Title
 
-Design issue: [#NNNN](https://github.com/masters3d/SoftwareEE/issues/NNNN)
+Design issue: [#NNNN](https://github.com/masters3d/async-design-forum/issues/NNNN)
 
 <!-- Replace each comment with specific content, or delete the section. Leftover template text blocks review. -->
 
@@ -23,7 +23,7 @@ Design issue: [#NNNN](https://github.com/masters3d/SoftwareEE/issues/NNNN)
 
 ## Problem
 
-<!-- What is wrong or missing today? Link evidence: issues, incidents, Library cards. -->
+<!-- What is wrong or missing today? Link evidence: issues, incidents, findings in SoftwareEE's state of the world. -->
 
 ## What better looks like
 
@@ -31,7 +31,7 @@ Design issue: [#NNNN](https://github.com/masters3d/SoftwareEE/issues/NNNN)
 
 ## Context
 
-<!-- What exists today. Link Library cards (library/repos/) and related designs; don't restate them. -->
+<!-- What exists today. Link SoftwareEE's state of the world (https://github.com/masters3d/SoftwareEE/blob/main/library/state.md) and related designs; don't restate them. -->
 
 ## Proposal
 

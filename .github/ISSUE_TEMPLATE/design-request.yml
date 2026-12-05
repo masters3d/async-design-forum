@@ -7,12 +7,12 @@ body:
     attributes:
       value: |
         This issue is the hub for the design: discussion, the design PR, implementation sub-issues, and drift reports.
-        Its number is the design ID, so issue #12 is `SEE-0012`. Process: [SEE-0001](https://github.com/masters3d/SoftwareEE/blob/main/designs/SEE-0001-design-process.md).
+        Its number is the design ID, so issue #12 is `SEE-0012`. Process: [SEE-0001](https://github.com/masters3d/async-design-forum/blob/main/designs/SEE-0001-design-process.md).
   - type: textarea
     id: problem
     attributes:
       label: Problem
-      description: What is wrong or missing today? Link evidence such as issues, incidents, or Library cards.
+      description: What is wrong or missing today? Link evidence such as issues, incidents, or findings in SoftwareEE's state of the world.
     validations:
       required: true
   - type: textarea
@@ -32,7 +32,7 @@ body:
     id: context
     attributes:
       label: Known context
-      description: Related designs, Library cards, prior art, constraints.
+      description: Related designs, SoftwareEE's state of the world, prior art, constraints.
   - type: dropdown
     id: drafter
     attributes:
