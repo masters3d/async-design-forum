@@ -21,6 +21,7 @@ Design issue: [#7](https://github.com/masters3d/async-design-forum/issues/7), mo
 > - SoftwareEE became a gallery that reflects reality ([SoftwareEE#6]). Its library holds only what a crawler reads from GitHub: what is released, whether checks pass, what is unreleased or open, and the loop. It has no designs, hand-written cards, or crawlability levels.
 > - Designs live in the workshop: here for designs that span projects, or in a project's own repository.
 > - This design kept its ID when its hub moved. See [Open questions](#open-questions).
+> - On 2026-12-26 the owner chose to merge this design while it is still `proposed`. Merging it doesn't accept it. An amendment will bring it in line with the gallery before a decision.
 > - The requirements behind this forum are in [What are the requirements for a design process?](https://github.com/masters3d/async-design-forum/discussions/4) (2022).
 
 ## Summary
@@ -322,8 +323,8 @@ Each signal is written so a script can check it. The Phase 2 Renew design define
 4. **Cross-repository identity.** Reading public repositories needs only `GITHUB_TOKEN`. Creating sub-issues or dispatching workflows in other repositories needs a GitHub App or a fine-grained token. Which should it be?
 5. **Copilot Automations.** They aren't enabled on this repository today. Should they be enabled for in-repository steps?
 6. **Publishing.** Is `library/` enough, or should the Library also be published with GitHub Pages?
-7. **Design IDs here.** A design's ID is its issue's number, but this design kept SEE-0001 when its hub moved to [#7](https://github.com/masters3d/async-design-forum/issues/7). Keep it as the one exception, or renumber it SEE-0007?
-8. **This forum's site.** GitHub Pages publishes this forum from `async_v1`, a design dashboard that `main` doesn't have. SoftwareEE's state of the world reports it as a finding. Should the site show these designs, publish from `main`, or be retired?
+7. **Design IDs here.** A design's ID is its issue's number, but this design's hub moved to [#7](https://github.com/masters3d/async-design-forum/issues/7). Resolved 2026-12-26: it keeps SEE-0001, as the one exception.
+8. **This forum's site.** GitHub Pages published this forum from `async_v1`, a 2022 design dashboard that `main` doesn't have. Resolved 2026-12-26: publish from `main`, so the site shows the README and the designs.
 
 ## As-built
 
